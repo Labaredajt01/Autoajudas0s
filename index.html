@@ -1,0 +1,247 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você não está sozinho</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',Arial,sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(135deg,#1d2671,#c33764);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+}
+
+.container{
+    width:100%;
+    max-width:440px;
+    padding:25px;
+    border-radius:22px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(16px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    text-align:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.logo-icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background: linear-gradient(135deg,#ff4d6d,#ff8fa3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+}
+
+.logo-text{
+    font-size:18px;
+    font-weight:700;
+    line-height:1.2;
+}
+
+.subtitle{
+    font-size:14px;
+    opacity:0.9;
+    margin:18px 0 22px;
+}
+
+.buttons button{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    border:none;
+    border-radius:14px;
+    background: rgba(255,255,255,0.9);
+    color:#333;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.buttons button:hover{
+    transform: scale(1.03);
+}
+
+#mensagem{
+    margin-top:22px;
+    padding:20px;
+    border-radius:16px;
+    background: rgba(0,0,0,0.25);
+    font-size:15px;
+    line-height:1.5;
+    animation: fade 0.4s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.help-btn{
+    margin-top:18px;
+    padding:15px;
+    width:100%;
+    border:none;
+    border-radius:16px;
+    background:#ff4d6d;
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.help-btn:hover{
+    background:#ff2f58;
+    transform: scale(1.03);
+}
+
+.donation-text{
+    margin-top:26px;
+    font-size:16px;
+    font-weight:600;
+    opacity:0.95;
+}
+
+.pix-btn{
+    margin-top:12px;
+    padding:10px;
+    width:75%;
+    border:none;
+    border-radius:14px;
+    background:#4CAF50;
+    color:#fff;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.pix-btn:hover{
+    background:#43a047;
+    transform: scale(1.05);
+}
+
+#pix-msg{
+    display:none;
+    margin-top:12px;
+    font-size:13px;
+    opacity:0.9;
+    animation: fade 0.3s ease;
+}
+
+.footer{
+    margin-top:16px;
+    font-size:12px;
+    opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <div class="logo-icon">🧠❤️</div>
+        <div class="logo-text">
+            Você não está sozinho,<br>
+            sua vida vale muito
+        </div>
+    </div>
+
+    <p class="subtitle">Escolha o que você está sentindo agora</p>
+
+    <div class="buttons">
+        <button onclick="mostrarMensagem('depressao')">Depressão</button>
+        <button onclick="mostrarMensagem('ansiedade')">Ansiedade</button>
+        <button onclick="mostrarMensagem('estresse')">Estresse</button>
+        <button onclick="mostrarMensagem('autoestima')">Baixa autoestima</button>
+    </div>
+
+    <div id="mensagem">💙 Você merece cuidado, apoio e compreensão.</div>
+
+    <button class="help-btn" onclick="procurarAjuda()">Procurar ajuda agora</button>
+
+    <div class="donation-text">
+        Apoie o próximo projeto 💙<br>
+        Seu gesto pode ajudar outra vida
+    </div>
+
+    <button class="pix-btn" onclick="mostrarECopiarPix()">
+        Apoiar o projeto
+    </button>
+
+    <div id="pix-msg">✅ Pix copiado com sucesso. Obrigado pelo apoio 💙</div>
+
+    <div class="footer">
+        Em caso de emergência emocional, busque ajuda imediata.
+    </div>
+</div>
+
+<script>
+// 🔹 FUNÇÃO CORRIGIDA DO PIX
+function mostrarECopiarPix(){
+    const pix = "31a393e2-2799-4ad3-94a5-05af43bc3cf7";
+    const msg = document.getElementById("pix-msg");
+
+    const temp = document.createElement("textarea");
+    temp.value = pix;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.focus();
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+
+    msg.style.display = "block";
+}
+
+// 🔹 RESTO DO SEU CÓDIGO ORIGINAL
+const mensagens = {
+    depressao:["Sua vida tem valor, mesmo nos dias difíceis.","Você não precisa enfrentar isso sozinho(a).","Procurar ajuda é um sinal de força.","Esse momento não define quem você é.","Um passo de cada vez já é progresso.","Há pessoas que se importam com você.","Depressão tem tratamento.","Permita-se receber ajuda.","Você merece cuidado.","Continuar é coragem.","Mesmo cansado(a), você está resistindo.","Seja gentil consigo.","Você importa.","Existe esperança, mesmo que distante.","Pedir ajuda pode mudar tudo."],
+    ansiedade:["Respire. Esse momento vai passar.","Ansiedade não define você.","Você está seguro(a) agora.","Não precisa controlar tudo.","Ajuda profissional faz diferença.","Você não está em perigo.","Um pensamento de cada vez.","Seu corpo está tentando te proteger.","Você pode desacelerar.","Ansiedade tem tratamento.","Você não está falhando.","Se permita pausar.","Tudo bem pedir ajuda.","Você é mais forte que o medo.","Isso não dura para sempre."],
+    estresse:["Você não precisa carregar tudo.","Seu limite importa.","Descansar também é necessário.","Cuidar da mente é prioridade.","Você está fazendo o possível.","Não é fraqueza pedir ajuda.","Sua saúde vem primeiro.","Respirar já ajuda.","Um dia de cada vez.","Você merece equilíbrio.","Nem tudo precisa ser resolvido agora.","Procure apoio.","Você não está sozinho(a).","Seu bem-estar importa.","Você pode desacelerar."],
+    autoestima:["Você tem valor.","Você não é seus erros.","Autoconfiança se constrói.","Você merece respeito.","Ser imperfeito(a) é humano.","Você é suficiente.","Trabalhar isso com ajuda é válido.","Você não precisa se comparar.","Sua história importa.","Você merece se amar.","Seja gentil consigo.","Você é digno(a).","Crescer leva tempo.","Você está em evolução.","Você importa."]
+};
+
+const contador = {depressao:0,ansiedade:0,estresse:0,autoestima:0};
+
+function mostrarMensagem(tipo){
+    const box = document.getElementById("mensagem");
+    box.innerText = mensagens[tipo][contador[tipo]];
+    contador[tipo] = (contador[tipo] + 1) % mensagens[tipo].length;
+}
+
+function procurarAjuda(){
+    alert(
+        "💛 Procurar ajuda é importante.\n\n" +
+        "📞 CVV – Centro de Valorização da Vida\n" +
+        "Ligue 188 (24h – gratuito)\n\n" +
+        "Você não está sozinho(a)."
+    );
+}
+</script>
+
+</body>
+</html>
